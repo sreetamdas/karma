@@ -152,7 +152,8 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 			"scrollbar.track.background": c["scrollbar.shadow"],
 			"scrollbar.track.border": c["scrollbar.shadow"],
 
-			"editor.foreground": c["editor.foreground"],
+			// VS Code paints all source text with the `source` token rule, not editor.foreground.
+			"editor.foreground": gray[10],
 			"editor.background": c["editor.background"],
 			"editor.gutter.background": c["editorGutter.background"],
 			"editor.subheader.background": c["editorGroupHeader.tabsBackground"],
@@ -258,7 +259,7 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 					color: purple,
 				},
 				class: {
-					color: blue,
+					color: green,
 				},
 				comment: {
 					color: gray[6],
@@ -284,8 +285,20 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 				keyword: {
 					color: red,
 				},
+				// storage.type in VS Code: const, let, function, class, interface, type, enum.
+				"keyword.declaration": {
+					color: blue,
+					font_style: "italic",
+				},
 				label: {
 					color: green,
+				},
+				// Elixir module aliases; VS Code shows them upright.
+				module: {
+					color: green,
+				},
+				namespace: {
+					color: gray[10],
 				},
 				link_text: {
 					color: green,
@@ -314,6 +327,9 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 				"punctuation.delimiter": {
 					color: gray[7],
 				},
+				"punctuation.delimiter.jsx": {
+					color: red,
+				},
 				"punctuation.list_marker": {
 					color: gray[7],
 				},
@@ -333,10 +349,26 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 					color: yellow,
 				},
 				"string.special.symbol": {
-					color: orange,
+					color: purple,
 				},
 				tag: {
 					color: red,
+				},
+				"tag.component": {
+					color: blue,
+				},
+				"selector.class": {
+					color: green,
+				},
+				"selector.id": {
+					color: orange,
+				},
+				"selector.pseudo": {
+					color: blue,
+				},
+				"function.kwargs": {
+					color: orange,
+					font_style: "italic",
 				},
 				"text.literal": {
 					color: orange,
@@ -353,17 +385,39 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 					font_style: "italic",
 				},
 				"type.class": {
-					color: blue,
+					color: green,
+				},
+				"type.enum": {
+					color: green,
+				},
+				"type.enum.member": {
+					color: gray[10],
+				},
+				"type.struct": {
+					color: green,
+				},
+				"type.unit": {
+					color: red,
 				},
 				"type.interface": {
 					color: colorValue(semantic.interface),
 					font_style: "italic",
 				},
 				"type.parameter": {
-					color: blue,
+					color: green,
+				},
+				// VS Code leaves plain variables uncoloured; only language-server
+				// semantic tokens turn them purple. Zed reaches `variable.semantic`
+				// with `"semantic_tokens": "combined"` and this settings rule:
+				// { "token_type": "variable", "style": ["variable.semantic"] }
+				variable: {
+					color: gray[10],
+				},
+				"variable.parameter": {
+					color: orange,
 					font_style: "italic",
 				},
-				variable: {
+				"variable.semantic": {
 					color: colorValue(semantic.variable),
 				},
 				"variable.special": {
