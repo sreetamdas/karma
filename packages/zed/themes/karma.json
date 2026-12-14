@@ -277,8 +277,7 @@
 						"color": "#E3CF65"
 					},
 					"type": {
-						"color": "#7BD88F",
-						"font_style": "italic"
+						"color": "#7BD88F"
 					},
 					"type.builtin": {
 						"color": "#5AD4E6",
@@ -305,6 +304,10 @@
 					},
 					"type.parameter": {
 						"color": "#7BD88F"
+					},
+					"type.semantic": {
+						"color": "#7BD88F",
+						"font_style": "italic"
 					},
 					"variable": {
 						"color": "#D7D7D7"
@@ -597,8 +600,7 @@
 						"color": "#FFAA33"
 					},
 					"type": {
-						"color": "#2D972F",
-						"font_style": "italic"
+						"color": "#2D972F"
 					},
 					"type.builtin": {
 						"color": "#5688C7",
@@ -625,6 +627,10 @@
 					},
 					"type.parameter": {
 						"color": "#2D972F"
+					},
+					"type.semantic": {
+						"color": "#2D972F",
+						"font_style": "italic"
 					},
 					"variable": {
 						"color": "#444444"

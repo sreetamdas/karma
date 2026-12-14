@@ -376,9 +376,13 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 				title: {
 					color: yellowButDarker,
 				},
+				// VS Code's TextMate types are upright; only the language server's
+				// `type` and `interface` semantic tokens are italic. Zed reaches
+				// `type.semantic` with these settings rules:
+				// { "token_type": "type", "style": ["type.semantic"] }
+				// { "token_type": "interface", "style": ["type.semantic"] }
 				type: {
-					color: colorValue(semantic.type),
-					font_style: "italic",
+					color: green,
 				},
 				"type.builtin": {
 					color: blue,
@@ -405,6 +409,10 @@ export function generateZedTheme(variant: KarmaBaseVariant = "default"): ZedThem
 				},
 				"type.parameter": {
 					color: green,
+				},
+				"type.semantic": {
+					color: colorValue(semantic.type),
+					font_style: "italic",
 				},
 				// VS Code leaves plain variables uncoloured; only language-server
 				// semantic tokens turn them purple. Zed reaches `variable.semantic`
